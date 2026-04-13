@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commande Sandwichs</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #F1EFE8; color: #2C2C2A; min-height: 100vh; }
+
+.header { background: #3C3489; color: #fff; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 50; }
+.header-title { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.sync-dot { width: 9px; height: 9px; border-radius: 50%; background: #5DCAA5; display: inline-block; transition: background 0.4s; }
+.sync-dot.offline { background: #F09595; }
+.header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.btn { border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; padding: 8px 16px; transition: transform 0.1s; font-family: inherit; }
+.btn:active { transform: scale(0.97); }
+.btn-summary { background: #1D9E75; color: #fff; }
+.btn-reset   { background: #444441; color: #fff; }
+.btn-add     { background: #fff; color: #3C3489; border: 1.5px solid #3C3489; }
+.btn-add-sw  { background: #fff; color: #1D9E75; border: 1.5px solid #1D9E75; }
+.btn-cancel  { background: #F1EFE8; color: #5F5E5A; }
+.btn-confirm { background: #3C3489; color: #fff; }
+
+.toolbar { background: #fff; border-bottom: 1px solid #D3D1C7; padding: 12px 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+.table-zone { padding: 16px 20px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+table { border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; min-width: 100%; border: 1px solid #D3D1C7; }
+thead th { background: #F1EFE8; padding: 12px 20px; font-size: 13px; font-weight: 600; color: #5F5E5A; text-align: center; border-bottom: 1px solid #D3D1C7; white-space: nowrap; }
+thead th.col-name { text-align: left; position: sticky; left: 0; background: #F1EFE8; z-index: 2; min-width: 150px; }
+.th-sw { display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+tbody tr { border-bottom: 1px solid #EEECE6; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:nth-child(even) td { background: #FAFAF7; }
+tbody td { padding: 10px 14px; font-size: 14px; text-align: center; background: #fff; vertical-align: middle; }
+tbody td.col-name { text-align: left; font-weight: 600; position: sticky; left: 0; z-index: 1; background: inherit; min-width: 150px; }
+
+.radio-wrap { display: flex; justify-content: center; }
+input[type="radio"] { width: 20px; height: 20px; cursor: pointer; accent-color: #1D9E75; }
+
+.del-btn { background: none; border: none; color: #B4B2A9; cursor: pointer; font-size: 14px; padding: 2px 5px; border-radius: 4px; transition: color 0.15s, background 0.15s; line-height: 1; }
+.del-btn:hover { color: #E24B4A; background: #FCEBEB; }
+
+.empty { text-align: center; padding: 60px 20px; color: #888780; font-size: 15px; }
+
+.summary-panel { display: none; margin: 0 20px 16px; background: #EAF3DE; border: 1px solid #C0DD97; border-radius: 12px; padding: 20px; }
+.summary-panel.visible { display: block; }
+.summary-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.summary-title { font-size: 16px; font-weight: 700; color: #27500A; }
+.summary-close { background: none; border: none; cursor: pointer; font-size: 22px; color: #5F5E5A; line-height: 1; }
+.summary-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; background: #fff; border-radius: 8px; margin-bottom: 6px; }
+.summary-sw { font-weight: 600; font-size: 15px; }
+.summary-count { font-size: 20px; font-weight: 700; color: #1D9E75; }
+.summary-total { text-align: right; font-size: 14px; font-weight: 600; color: #3B6D11; margin-top: 10px; }
+.summary-unordered { margin-top: 10px; font-size: 13px; color: #888780; }
+
+.modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; justify-content: center; align-items: center; padding: 20px; }
+.modal-bg.open { display: flex; }
+.modal { background: #fff; border-radius: 14px; padding: 24px; width: 100%; max-width: 380px; }
+.modal-title { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+.modal input[type="text"] { width: 100%; padding: 10px 14px; border: 1.5px solid #D3D1C7; border-radius: 8px; font-size: 15px; margin-bottom: 14px; outline: none; font-family: inherit; }
+.modal input[type="text"]:focus { border-color: #3C3489; }
+.modal-actions { display: flex; gap: 8px; }
+.modal-actions .btn { flex: 1; padding: 10px; font-size: 15px; }
+
+.statusbar { text-align: center; font-size: 12px; color: #888780; padding: 8px; background: #EEECE6; }
+
+@media (max-width: 500px) {
+  .header { padding: 12px 14px; }
+  .header-title { font-size: 16px; }
+  .btn { padding: 7px 10px; font-size: 13px; }
+  .toolbar, .table-zone { padding: 10px 12px; }
+  .summary-panel { margin: 0 12px 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-title">
+    Commande Sandwichs
+    <span class="sync-dot" id="syncDot"></span>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-summary" onclick="toggleSummary()">Résumé</button>
+    <button class="btn btn-reset"   onclick="resetOrders()">Réinitialiser</button>
+  </div>
+</div>
+
+<div class="toolbar">
+  <button class="btn btn-add"    onclick="openModal('person')">+ Personne</button>
+  <button class="btn btn-add-sw" onclick="openModal('sandwich')">+ Sandwich</button>
+</div>
+
+<div class="summary-panel" id="summaryPanel">
+  <div class="summary-header">
+    <span class="summary-title">Résumé de la commande</span>
+    <button class="summary-close" onclick="toggleSummary()">×</button>
+  </div>
+  <div id="summaryContent"></div>
+</div>
+
+<div class="table-zone">
+  <div id="tableContainer"></div>
+</div>
+
+<div class="statusbar" id="statusBar">Connexion à Firebase...</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle"></div>
+    <input type="text" id="modalInput" />
+    <div class="modal-actions">
+      <button class="btn btn-cancel"  onclick="closeModal()">Annuler</button>
+      <button class="btn btn-confirm" onclick="confirmModal()">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const FB = "https://sandwich-28e41-default-rtdb.europe-west1.firebasedatabase.app";
+let state = { persons: {}, sandwiches: {}, orders: {} };
+let modalType = null;
+
+// ── Firebase ──────────────────────────────────────────────────────────────────
+function fbUrl(path) { return FB + path + ".json"; }
+
+function fbGet(path) {
+  return fetch(fbUrl(path)).then(r => r.json());
+}
+function fbPatch(path, data) {
+  return fetch(fbUrl(path), { method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data) }).then(r => r.json());
+}
+function fbPut(path, data) {
+  return fetch(fbUrl(path), { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data) }).then(r => r.json());
+}
+function fbDelete(path) {
+  return fetch(fbUrl(path), { method:"DELETE" });
+}
+function genKey() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+// ── Status ────────────────────────────────────────────────────────────────────
+function setStatus(msg, ok) {
+  if (ok === undefined) ok = true;
+  document.getElementById("statusBar").textContent = (ok ? "✓ " : "✗ ") + msg;
+  document.getElementById("statusBar").style.color = ok ? "#1D9E75" : "#E24B4A";
+  document.getElementById("syncDot").className = "sync-dot" + (ok ? "" : " offline");
+}
+
+// ── Load ──────────────────────────────────────────────────────────────────────
+function loadData() {
+  fbGet("/sandwich_app").then(function(data) {
+    if (!data) data = {};
+    state.persons    = data.persons    || {};
+    state.sandwiches = data.sandwiches || {};
+    state.orders     = data.orders     || {};
+    render();
+    setStatus("Synchronisé");
+  }).catch(function() {
+    setStatus("Hors ligne – nouvelle tentative...", false);
+  });
+}
+
+setInterval(loadData, 3000);
+
+// ── Render ────────────────────────────────────────────────────────────────────
+function render() {
+  var persons    = Object.keys(state.persons).map(function(k){ return [k, state.persons[k]]; }).sort(function(a,b){ return a[1].order - b[1].order; });
+  var sandwiches = Object.keys(state.sandwiches).map(function(k){ return [k, state.sandwiches[k]]; }).sort(function(a,b){ return a[1].order - b[1].order; });
+  var container  = document.getElementById("tableContainer");
+
+  // vider
+  while (container.firstChild) container.removeChild(container.firstChild);
+
+  if (persons.length === 0 && sandwiches.length === 0) {
+    var empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Ajoutez des personnes et des sandwichs pour commencer";
+    container.appendChild(empty);
+    return;
+  }
+
+  var table = document.createElement("table");
+  var thead = document.createElement("thead");
+  var tbody = document.createElement("tbody");
+
+  // En-tête
+  var headTr = document.createElement("tr");
+
+  var thPersonne = document.createElement("th");
+  thPersonne.className = "col-name";
+  thPersonne.textContent = "Personne";
+  headTr.appendChild(thPersonne);
+
+  sandwiches.forEach(function(entry) {
+    var sid = entry[0]; var sw = entry[1];
+    var th = document.createElement("th");
+    var div = document.createElement("div");
+    div.className = "th-sw";
+    var span = document.createElement("span");
+    span.textContent = sw.name;
+    var btn = document.createElement("button");
+    btn.className = "del-btn";
+    btn.textContent = "✕";
+    btn.title = "Supprimer ce sandwich";
+    btn.onclick = (function(s){ return function(){ deleteSandwich(s); }; })(sid);
+    div.appendChild(span);
+    div.appendChild(btn);
+    th.appendChild(div);
+    headTr.appendChild(th);
+  });
+
+  var thDel = document.createElement("th");
+  headTr.appendChild(thDel);
+  thead.appendChild(headTr);
+  table.appendChild(thead);
+
+  // Lignes personnes
+  persons.forEach(function(entry) {
+    var pid = entry[0]; var person = entry[1];
+    var tr = document.createElement("tr");
+
+    var tdName = document.createElement("td");
+    tdName.className = "col-name";
+    tdName.textContent = person.name;
+    tr.appendChild(tdName);
+
+    sandwiches.forEach(function(swEntry) {
+      var sid = swEntry[0];
+      var td = document.createElement("td");
+      var wrap = document.createElement("div");
+      wrap.className = "radio-wrap";
+      var radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "o_" + pid;
+      radio.value = sid;
+      radio.checked = (state.orders[pid] === sid);
+
+      radio.onclick = (function(p, s, r){
+        return function() {
+          if (state.orders[p] === s) {
+            r.checked = false;
+            state.orders[p] = null;
+            fbDelete("/sandwich_app/orders/" + p).then(function(){ setStatus("Synchronisé"); });
+          } else {
+            state.orders[p] = s;
+            fbPatch("/sandwich_app/orders", (function(o){ o[p]=s; return o; })({}))
+              .then(function(){ setStatus("Synchronisé"); })
+              .catch(function(){ setStatus("Erreur", false); });
+          }
+        };
+      })(pid, sid, radio);
+
+      wrap.appendChild(radio);
+      td.appendChild(wrap);
+      tr.appendChild(td);
+    });
+
+    var tdAction = document.createElement("td");
+    var delBtn = document.createElement("button");
+    delBtn.className = "del-btn";
+    delBtn.textContent = "✕";
+    delBtn.title = "Supprimer cette personne";
+    delBtn.onclick = (function(p){ return function(){ deletePerson(p); }; })(pid);
+    tdAction.appendChild(delBtn);
+    tr.appendChild(tdAction);
+
+    tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  container.appendChild(table);
+}
+
+// ── Modal ─────────────────────────────────────────────────────────────────────
+function openModal(type) {
+  modalType = type;
+  document.getElementById("modalTitle").textContent = type === "person" ? "Ajouter une personne" : "Ajouter un sandwich";
+  document.getElementById("modalInput").placeholder = type === "person" ? "ex : DUPONT Marie" : "ex : Jambon fromage";
+  document.getElementById("modalInput").value = "";
+  document.getElementById("modalBg").classList.add("open");
+  setTimeout(function(){ document.getElementById("modalInput").focus(); }, 80);
+}
+function closeModal() {
+  document.getElementById("modalBg").classList.remove("open");
+}
+document.getElementById("modalBg").addEventListener("click", function(e){
+  if (e.target === this) closeModal();
+});
+document.getElementById("modalInput").addEventListener("keydown", function(e){
+  if (e.key === "Enter") confirmModal();
+  if (e.key === "Escape") closeModal();
+});
+function confirmModal() {
+  var val = document.getElementById("modalInput").value.trim();
+  if (!val) return;
+  closeModal();
+  var key = genKey();
+  if (modalType === "person") {
+    var order = Object.keys(state.persons).length;
+    state.persons[key] = { name: val, order: order };
+    render();
+    var payload = {}; payload[key] = { name: val, order: order };
+    fbPatch("/sandwich_app/persons", payload).then(function(){ setStatus("Synchronisé"); }).catch(function(){ setStatus("Erreur", false); });
+  } else {
+    var order2 = Object.keys(state.sandwiches).length;
+    state.sandwiches[key] = { name: val, order: order2 };
+    render();
+    var payload2 = {}; payload2[key] = { name: val, order: order2 };
+    fbPatch("/sandwich_app/sandwiches", payload2).then(function(){ setStatus("Synchronisé"); }).catch(function(){ setStatus("Erreur", false); });
+  }
+}
+
+// ── Delete ────────────────────────────────────────────────────────────────────
+function deletePerson(pid) {
+  var name = state.persons[pid] ? state.persons[pid].name : "cette personne";
+  if (!confirm("Supprimer " + name + " ?")) return;
+  delete state.persons[pid];
+  delete state.orders[pid];
+  render();
+  fbDelete("/sandwich_app/persons/" + pid).then(function(){ setStatus("Synchronisé"); });
+  fbDelete("/sandwich_app/orders/" + pid);
+}
+function deleteSandwich(sid) {
+  var name = state.sandwiches[sid] ? state.sandwiches[sid].name : "ce sandwich";
+  if (!confirm("Supprimer « " + name + " » ?")) return;
+  delete state.sandwiches[sid];
+  Object.keys(state.orders).forEach(function(pid){ if (state.orders[pid] === sid) delete state.orders[pid]; });
+  render();
+  fbDelete("/sandwich_app/sandwiches/" + sid).then(function(){ setStatus("Synchronisé"); });
+  fbGet("/sandwich_app/orders").then(function(orders){
+    if (!orders) return;
+    Object.keys(orders).forEach(function(pid){ if (orders[pid] === sid) fbDelete("/sandwich_app/orders/" + pid); });
+  });
+}
+
+// ── Reset ─────────────────────────────────────────────────────────────────────
+function resetOrders() {
+  if (!confirm("Effacer toutes les sélections de la semaine ?")) return;
+  state.orders = {};
+  render();
+  fbPut("/sandwich_app/orders", null).then(function(){ setStatus("Synchronisé"); }).catch(function(){ setStatus("Erreur", false); });
+}
+
+// ── Summary ───────────────────────────────────────────────────────────────────
+function toggleSummary() {
+  var panel = document.getElementById("summaryPanel");
+  var isVisible = panel.classList.toggle("visible");
+  if (!isVisible) return;
+
+  var counts = {};
+  var unordered = [];
+  Object.keys(state.persons).forEach(function(pid) {
+    var sid = state.orders[pid];
+    if (sid && state.sandwiches[sid]) {
+      var n = state.sandwiches[sid].name;
+      counts[n] = (counts[n] || 0) + 1;
+    } else {
+      unordered.push(state.persons[pid].name);
+    }
+  });
+
+  var content = document.getElementById("summaryContent");
+  while (content.firstChild) content.removeChild(content.firstChild);
+
+  var sorted = Object.keys(counts).map(function(k){ return [k, counts[k]]; }).sort(function(a,b){ return b[1]-a[1]; });
+
+  if (!sorted.length && !unordered.length) {
+    var p = document.createElement("p");
+    p.style.color = "#888780"; p.style.fontSize = "14px";
+    p.textContent = "Aucune commande enregistrée.";
+    content.appendChild(p);
+    return;
+  }
+
+  var total = 0;
+  sorted.forEach(function(entry) {
+    var name = entry[0]; var count = entry[1];
+    total += count;
+    var row = document.createElement("div");
+    row.className = "summary-row";
+    var sw = document.createElement("span"); sw.className = "summary-sw"; sw.textContent = name;
+    var ct = document.createElement("span"); ct.className = "summary-count"; ct.textContent = "×" + count;
+    row.appendChild(sw); row.appendChild(ct);
+    content.appendChild(row);
+  });
+
+  var tot = document.createElement("div");
+  tot.className = "summary-total";
+  tot.textContent = "Total : " + total + " sandwich" + (total > 1 ? "s" : "");
+  content.appendChild(tot);
+
+  if (unordered.length) {
+    var un = document.createElement("div");
+    un.className = "summary-unordered";
+    un.textContent = "Sans commande : " + unordered.join(", ");
+    content.appendChild(un);
+  }
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+loadData();
+</script>
+</body>
+</html>
