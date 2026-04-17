@@ -25,18 +25,20 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background: #F1EFE8; colo
 
 .toolbar { background: #fff; border-bottom: 1px solid #D3D1C7; padding: 12px 20px; display: flex; gap: 10px; flex-wrap: wrap; }
 
-.table-zone { padding: 16px 20px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-zone { padding: 16px 20px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; max-height: calc(100vh - 140px); overflow-y: auto; }
 
-table { border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; min-width: 100%; border: 1px solid #D3D1C7; }
-thead th { background: #F1EFE8; padding: 12px 20px; font-size: 13px; font-weight: 600; color: #5F5E5A; text-align: center; border-bottom: 1px solid #D3D1C7; white-space: nowrap; }
-thead th.col-name { text-align: left; position: sticky; left: 0; background: #F1EFE8; z-index: 2; min-width: 150px; }
+table { border-collapse: collapse; background: #fff; border-radius: 12px; min-width: 100%; border: 1px solid #D3D1C7; }
+thead th { background: #F1EFE8; padding: 12px 20px; font-size: 13px; font-weight: 600; color: #5F5E5A; text-align: center; border-bottom: 1px solid #D3D1C7; white-space: nowrap; position: sticky; top: 0; z-index: 2; }
+thead th.col-name { text-align: left; position: sticky; left: 0; top: 0; background: #F1EFE8; z-index: 4; min-width: 130px; max-width: 130px; border-right: 2px solid #D3D1C7; }
 .th-sw { display: flex; align-items: center; justify-content: center; gap: 6px; }
 
 tbody tr { border-bottom: 1px solid #EEECE6; }
 tbody tr:last-child { border-bottom: none; }
+tbody tr:nth-child(odd)  td.col-name { background: #fff; }
 tbody tr:nth-child(even) td { background: #FAFAF7; }
+tbody tr:nth-child(even) td.col-name { background: #FAFAF7; }
 tbody td { padding: 10px 14px; font-size: 14px; text-align: center; background: #fff; vertical-align: middle; }
-tbody td.col-name { text-align: left; font-weight: 600; position: sticky; left: 0; z-index: 1; background: inherit; min-width: 150px; }
+tbody td.col-name { text-align: left; font-weight: 600; position: sticky; left: 0; z-index: 2; min-width: 130px; max-width: 130px; border-right: 2px solid #D3D1C7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .radio-wrap { display: flex; justify-content: center; }
 input[type="radio"] { width: 20px; height: 20px; cursor: pointer; accent-color: #1D9E75; }
