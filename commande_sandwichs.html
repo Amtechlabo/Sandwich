@@ -52,20 +52,21 @@ input[type="radio"] { width: 20px; height: 20px; cursor: pointer; accent-color: 
 
 /* TOGGLE BAGUETTE */
 .toggle-wrap { display: flex; justify-content: center; align-items: center; }
-.toggle { position: relative; display: inline-flex; align-items: center; cursor: pointer; user-select: none; gap: 0; }
+.toggle { position: relative; display: inline-flex; align-items: center; cursor: pointer; user-select: none; }
 .toggle input { display: none; }
-.toggle-track { width: 90px; height: 28px; border-radius: 14px; background: #C8B97A; position: relative; transition: background 0.2s; display: flex; align-items: center; }
-.toggle input:checked ~ .toggle-track { background: #8B6F3A; }
+.toggle-track { width: 90px; height: 28px; border-radius: 14px; background: #8B6F3A; position: relative; transition: background 0.2s; display: flex; align-items: center; }
+.toggle input:checked ~ .toggle-track { background: #C8B97A; }
 .toggle-thumb { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #fff; top: 3px; left: 3px; transition: left 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
 .toggle input:checked ~ .toggle-track .toggle-thumb { left: 65px; }
 .toggle-label-l { position: absolute; left: 6px; font-size: 10px; font-weight: 700; color: #fff; pointer-events: none; }
 .toggle-label-r { position: absolute; right: 5px; font-size: 10px; font-weight: 700; color: #fff; pointer-events: none; }
 
 /* COMMENTAIRE */
-.comment-input { border: none; background: transparent; font-size: 12px; color: #888780; font-family: inherit; width: 110px; outline: none; padding: 2px 4px; border-bottom: 1px dashed transparent; transition: border-color 0.2s; }
-.comment-input:focus { border-bottom-color: #B4B2A9; color: #2C2C2A; }
-.comment-input::placeholder { color: #C0BEB7; font-style: italic; }
-td.col-comment { min-width: 130px; text-align: left; }
+.comment-input { border: none; background: transparent; font-size: 13px; color: #2C2C2A; font-weight: 500; font-family: inherit; width: 140px; outline: none; padding: 3px 5px; border-bottom: 1.5px solid #D3D1C7; border-radius: 0; transition: border-color 0.2s; }
+.comment-input:focus { border-bottom-color: #3C3489; background: #F5F4FF; border-radius: 4px 4px 0 0; }
+.comment-input::placeholder { color: #C0BEB7; font-style: italic; font-weight: 400; }
+.comment-input:not(:placeholder-shown) { color: #1A1A18; font-weight: 500; }
+td.col-comment { min-width: 160px; text-align: left; }
 
 /* DEL BUTTON */
 .del-btn { background: none; border: none; color: #B4B2A9; cursor: pointer; font-size: 14px; padding: 2px 5px; border-radius: 4px; transition: color 0.15s, background 0.15s; line-height: 1; }
@@ -86,9 +87,10 @@ td.col-comment { min-width: 130px; text-align: left; }
 .summary-unordered { margin-top: 10px; font-size: 13px; color: #888780; }
 .summary-detail { margin-top: 14px; }
 .summary-detail-title { font-size: 13px; font-weight: 600; color: #5F5E5A; margin-bottom: 6px; }
-.summary-detail-row { display: flex; justify-content: space-between; padding: 6px 10px; font-size: 13px; border-bottom: 1px solid #E8F5DA; }
-.summary-detail-row:last-child { border-bottom: none; }
-.summary-detail-comment { color: #888780; font-style: italic; }
+.summary-detail-block { padding: 7px 10px; border-bottom: 1px solid #E8F5DA; }
+.summary-detail-block:last-child { border-bottom: none; }
+.summary-detail-main { font-size: 13px; font-weight: 600; color: #1A1A18; }
+.summary-detail-comment { font-size: 12px; color: #3B3B39; margin-top: 2px; padding-left: 2px; font-style: italic; }
 
 /* MODAL */
 .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; justify-content: center; align-items: center; padding: 20px; }
@@ -198,6 +200,11 @@ function setStatus(msg, ok) {
 }
 
 // ── Load ──────────────────────────────────────────────────────────────────────
+function isCommentFocused() {
+  var active = document.activeElement;
+  return active && active.classList.contains("comment-input");
+}
+
 function loadData() {
   fbGet("/sandwich_app").then(function(data) {
     if (!data) data = {};
@@ -206,7 +213,8 @@ function loadData() {
     state.orders     = data.orders     || {};
     state.traditions = data.traditions || {};
     state.comments   = data.comments   || {};
-    render();
+    // Ne pas re-rendre si l'utilisateur est en train d'écrire un commentaire
+    if (!isCommentFocused()) render();
     setStatus("Synchronisé");
   }).catch(function() {
     setStatus("Hors ligne – nouvelle tentative...", false);
@@ -297,12 +305,13 @@ function render() {
       wrap.appendChild(radio); td.appendChild(wrap); tr.appendChild(td);
     });
 
-    // Toggle Baguette / Tradition
+    // Toggle Baguette / Tradition — Tradition par défaut
+    // traditions[pid] = true → Baguette, false/undefined → Tradition
     var tdPain = document.createElement("td");
     var toggleWrap = document.createElement("div"); toggleWrap.className = "toggle-wrap";
     var label = document.createElement("label"); label.className = "toggle";
     var checkbox = document.createElement("input"); checkbox.type = "checkbox";
-    checkbox.checked = !!state.traditions[pid];
+    checkbox.checked = !!state.traditions[pid]; // false/undefined = Tradition (non coché), true = Baguette
     checkbox.onchange = (function(p, cb){
       return function() {
         state.traditions[p] = cb.checked;
@@ -312,8 +321,8 @@ function render() {
     })(pid, checkbox);
     var track = document.createElement("div"); track.className = "toggle-track";
     var thumb = document.createElement("div"); thumb.className = "toggle-thumb";
-    var labelL = document.createElement("span"); labelL.className = "toggle-label-l"; labelL.textContent = "BAG";
-    var labelR = document.createElement("span"); labelR.className = "toggle-label-r"; labelR.textContent = "TRAD";
+    var labelL = document.createElement("span"); labelL.className = "toggle-label-l"; labelL.textContent = "TRAD";
+    var labelR = document.createElement("span"); labelR.className = "toggle-label-r"; labelR.textContent = "BAG";
     track.appendChild(thumb); track.appendChild(labelL); track.appendChild(labelR);
     label.appendChild(checkbox); label.appendChild(track);
     toggleWrap.appendChild(label); tdPain.appendChild(toggleWrap); tr.appendChild(tdPain);
@@ -432,7 +441,7 @@ function toggleSummary() {
   persons.forEach(function(entry) {
     var pid = entry[0]; var person = entry[1];
     var sid = state.orders[pid];
-    var pain = state.traditions[pid] ? "Tradition" : "Baguette";
+    var pain = state.traditions[pid] ? "Baguette" : "Tradition"; // traditions[pid]=true→Baguette, false/undef→Tradition
     var comment = state.comments[pid] || "";
     if (sid && state.sandwiches[sid]) {
       var swName = state.sandwiches[sid].name;
@@ -479,15 +488,16 @@ function toggleSummary() {
     var dtitle = document.createElement("div"); dtitle.className = "summary-detail-title"; dtitle.textContent = "Détail par personne";
     content.appendChild(dtitle);
     details.forEach(function(d) {
-      var row = document.createElement("div"); row.className = "summary-detail-row";
-      var left = document.createElement("span");
-      left.textContent = d.name + " — " + d.sandwich + " (" + d.pain + ")";
-      row.appendChild(left);
+      var block = document.createElement("div"); block.className = "summary-detail-block";
+      var main = document.createElement("div"); main.className = "summary-detail-main";
+      main.textContent = d.name + " — " + d.sandwich + " (" + d.pain + ")";
+      block.appendChild(main);
       if (d.comment) {
-        var com = document.createElement("span"); com.className = "summary-detail-comment";
-        com.textContent = d.comment; row.appendChild(com);
+        var com = document.createElement("div"); com.className = "summary-detail-comment";
+        com.textContent = "↳ " + d.comment;
+        block.appendChild(com);
       }
-      content.appendChild(row);
+      content.appendChild(block);
     });
   }
 }
