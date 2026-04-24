@@ -8,47 +8,72 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', system-ui, sans-serif; background: #F1EFE8; color: #2C2C2A; min-height: 100vh; }
 
+/* HEADER */
 .header { background: #3C3489; color: #fff; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 50; }
 .header-title { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
 .sync-dot { width: 9px; height: 9px; border-radius: 50%; background: #5DCAA5; display: inline-block; transition: background 0.4s; }
 .sync-dot.offline { background: #F09595; }
 .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
+/* BUTTONS */
 .btn { border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; padding: 8px 16px; transition: transform 0.1s; font-family: inherit; }
 .btn:active { transform: scale(0.97); }
 .btn-summary { background: #1D9E75; color: #fff; }
+.btn-print   { background: #6C5CE7; color: #fff; }
 .btn-reset   { background: #444441; color: #fff; }
 .btn-add     { background: #fff; color: #3C3489; border: 1.5px solid #3C3489; }
 .btn-add-sw  { background: #fff; color: #1D9E75; border: 1.5px solid #1D9E75; }
 .btn-cancel  { background: #F1EFE8; color: #5F5E5A; }
 .btn-confirm { background: #3C3489; color: #fff; }
 
+/* TOOLBAR */
 .toolbar { background: #fff; border-bottom: 1px solid #D3D1C7; padding: 12px 20px; display: flex; gap: 10px; flex-wrap: wrap; }
 
+/* TABLE */
 .table-zone { padding: 16px 20px; }
 .table-scroll { overflow: auto; -webkit-overflow-scrolling: touch; max-height: calc(100vh - 160px); border: 1px solid #D3D1C7; border-radius: 12px; }
 
 table { border-collapse: collapse; background: #fff; min-width: 100%; }
-thead th { background: #F1EFE8; padding: 12px 20px; font-size: 13px; font-weight: 600; color: #5F5E5A; text-align: center; border-bottom: 2px solid #D3D1C7; white-space: nowrap; position: sticky; top: 0; z-index: 2; }
+thead th { background: #F1EFE8; padding: 12px 16px; font-size: 13px; font-weight: 600; color: #5F5E5A; text-align: center; border-bottom: 2px solid #D3D1C7; white-space: nowrap; position: sticky; top: 0; z-index: 2; }
 thead th.col-name { text-align: left; position: sticky; left: 0; top: 0; background: #F1EFE8; z-index: 4; min-width: 130px; max-width: 130px; border-right: 2px solid #D3D1C7; }
-.th-sw { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.th-sw { display: flex; align-items: center; justify-content: center; gap: 5px; }
 
 tbody tr { border-bottom: 1px solid #EEECE6; }
 tbody tr:last-child { border-bottom: none; }
 tbody tr:nth-child(odd)  td.col-name { background: #fff; }
 tbody tr:nth-child(even) td { background: #FAFAF7; }
 tbody tr:nth-child(even) td.col-name { background: #FAFAF7; }
-tbody td { padding: 10px 14px; font-size: 14px; text-align: center; background: #fff; vertical-align: middle; }
+tbody td { padding: 8px 12px; font-size: 14px; text-align: center; background: #fff; vertical-align: middle; }
 tbody td.col-name { text-align: left; font-weight: 600; position: sticky; left: 0; z-index: 2; min-width: 130px; max-width: 130px; border-right: 2px solid #D3D1C7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+/* RADIO */
 .radio-wrap { display: flex; justify-content: center; }
 input[type="radio"] { width: 20px; height: 20px; cursor: pointer; accent-color: #1D9E75; }
 
+/* TOGGLE BAGUETTE */
+.toggle-wrap { display: flex; justify-content: center; align-items: center; }
+.toggle { position: relative; display: inline-flex; align-items: center; cursor: pointer; user-select: none; gap: 0; }
+.toggle input { display: none; }
+.toggle-track { width: 90px; height: 28px; border-radius: 14px; background: #C8B97A; position: relative; transition: background 0.2s; display: flex; align-items: center; }
+.toggle input:checked ~ .toggle-track { background: #8B6F3A; }
+.toggle-thumb { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #fff; top: 3px; left: 3px; transition: left 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+.toggle input:checked ~ .toggle-track .toggle-thumb { left: 65px; }
+.toggle-label-l { position: absolute; left: 6px; font-size: 10px; font-weight: 700; color: #fff; pointer-events: none; }
+.toggle-label-r { position: absolute; right: 5px; font-size: 10px; font-weight: 700; color: #fff; pointer-events: none; }
+
+/* COMMENTAIRE */
+.comment-input { border: none; background: transparent; font-size: 12px; color: #888780; font-family: inherit; width: 110px; outline: none; padding: 2px 4px; border-bottom: 1px dashed transparent; transition: border-color 0.2s; }
+.comment-input:focus { border-bottom-color: #B4B2A9; color: #2C2C2A; }
+.comment-input::placeholder { color: #C0BEB7; font-style: italic; }
+td.col-comment { min-width: 130px; text-align: left; }
+
+/* DEL BUTTON */
 .del-btn { background: none; border: none; color: #B4B2A9; cursor: pointer; font-size: 14px; padding: 2px 5px; border-radius: 4px; transition: color 0.15s, background 0.15s; line-height: 1; }
 .del-btn:hover { color: #E24B4A; background: #FCEBEB; }
 
 .empty { text-align: center; padding: 60px 20px; color: #888780; font-size: 15px; }
 
+/* SUMMARY */
 .summary-panel { display: none; margin: 0 20px 16px; background: #EAF3DE; border: 1px solid #C0DD97; border-radius: 12px; padding: 20px; }
 .summary-panel.visible { display: block; }
 .summary-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
@@ -59,7 +84,13 @@ input[type="radio"] { width: 20px; height: 20px; cursor: pointer; accent-color: 
 .summary-count { font-size: 20px; font-weight: 700; color: #1D9E75; }
 .summary-total { text-align: right; font-size: 14px; font-weight: 600; color: #3B6D11; margin-top: 10px; }
 .summary-unordered { margin-top: 10px; font-size: 13px; color: #888780; }
+.summary-detail { margin-top: 14px; }
+.summary-detail-title { font-size: 13px; font-weight: 600; color: #5F5E5A; margin-bottom: 6px; }
+.summary-detail-row { display: flex; justify-content: space-between; padding: 6px 10px; font-size: 13px; border-bottom: 1px solid #E8F5DA; }
+.summary-detail-row:last-child { border-bottom: none; }
+.summary-detail-comment { color: #888780; font-style: italic; }
 
+/* MODAL */
 .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; justify-content: center; align-items: center; padding: 20px; }
 .modal-bg.open { display: flex; }
 .modal { background: #fff; border-radius: 14px; padding: 24px; width: 100%; max-width: 380px; }
@@ -69,12 +100,29 @@ input[type="radio"] { width: 20px; height: 20px; cursor: pointer; accent-color: 
 .modal-actions { display: flex; gap: 8px; }
 .modal-actions .btn { flex: 1; padding: 10px; font-size: 15px; }
 
+/* STATUS */
 .statusbar { text-align: center; font-size: 12px; color: #888780; padding: 8px; background: #EEECE6; }
+
+/* PRINT */
+@media print {
+  body { background: #fff; }
+  .header, .toolbar, .statusbar, .summary-panel, .modal-bg { display: none !important; }
+  .table-zone { padding: 0; }
+  .table-scroll { overflow: visible; max-height: none; border: none; border-radius: 0; }
+  table { width: 100%; border: 1px solid #ccc; }
+  thead th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; position: static !important; }
+  tbody td { position: static !important; }
+  tbody td.col-name { position: static !important; }
+  .del-btn { display: none !important; }
+  .toggle-track { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .comment-input { border-bottom: none; }
+  @page { margin: 1cm; }
+}
 
 @media (max-width: 500px) {
   .header { padding: 12px 14px; }
-  .header-title { font-size: 16px; }
-  .btn { padding: 7px 10px; font-size: 13px; }
+  .header-title { font-size: 15px; }
+  .btn { padding: 6px 9px; font-size: 12px; }
   .toolbar { padding: 10px 12px; }
   .table-zone { padding: 10px 12px; }
   .table-scroll { max-height: calc(100vh - 150px); }
@@ -90,8 +138,9 @@ input[type="radio"] { width: 20px; height: 20px; cursor: pointer; accent-color: 
     <span class="sync-dot" id="syncDot"></span>
   </div>
   <div class="header-actions">
-    <button class="btn btn-summary" onclick="toggleSummary()">Résumé</button>
-    <button class="btn btn-reset"   onclick="resetOrders()">Réinitialiser</button>
+    <button class="btn btn-summary" onclick="toggleSummary()">📋 Résumé</button>
+    <button class="btn btn-print"   onclick="window.print()">🖨️ Imprimer</button>
+    <button class="btn btn-reset"   onclick="resetOrders()">↺ Réinit.</button>
   </div>
 </div>
 
@@ -129,25 +178,16 @@ input[type="radio"] { width: 20px; height: 20px; cursor: pointer; accent-color: 
 
 <script>
 const FB = "https://sandwich-28e41-default-rtdb.europe-west1.firebasedatabase.app";
-let state = { persons: {}, sandwiches: {}, orders: {} };
+let state = { persons: {}, sandwiches: {}, orders: {}, traditions: {}, comments: {} };
 let modalType = null;
 
 // ── Firebase ──────────────────────────────────────────────────────────────────
-function fbUrl(path) { return FB + path + ".json"; }
-
-function fbGet(path) {
-  return fetch(fbUrl(path)).then(r => r.json());
-}
-function fbPatch(path, data) {
-  return fetch(fbUrl(path), { method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data) }).then(r => r.json());
-}
-function fbPut(path, data) {
-  return fetch(fbUrl(path), { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data) }).then(r => r.json());
-}
-function fbDelete(path) {
-  return fetch(fbUrl(path), { method:"DELETE" });
-}
-function genKey() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function fbUrl(p) { return FB + p + ".json"; }
+function fbGet(p)        { return fetch(fbUrl(p)).then(r => r.json()); }
+function fbPatch(p, d)   { return fetch(fbUrl(p), { method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify(d) }).then(r => r.json()); }
+function fbPut(p, d)     { return fetch(fbUrl(p), { method:"PUT",   headers:{"Content-Type":"application/json"}, body:JSON.stringify(d) }).then(r => r.json()); }
+function fbDelete(p)     { return fetch(fbUrl(p), { method:"DELETE" }); }
+function genKey()        { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 
 // ── Status ────────────────────────────────────────────────────────────────────
 function setStatus(msg, ok) {
@@ -164,25 +204,24 @@ function loadData() {
     state.persons    = data.persons    || {};
     state.sandwiches = data.sandwiches || {};
     state.orders     = data.orders     || {};
+    state.traditions = data.traditions || {};
+    state.comments   = data.comments   || {};
     render();
     setStatus("Synchronisé");
   }).catch(function() {
     setStatus("Hors ligne – nouvelle tentative...", false);
   });
 }
-
 setInterval(loadData, 3000);
 
 // ── Render ────────────────────────────────────────────────────────────────────
 function render() {
-  var persons    = Object.keys(state.persons).map(function(k){ return [k, state.persons[k]]; }).sort(function(a,b){ return a[1].order - b[1].order; });
-  var sandwiches = Object.keys(state.sandwiches).map(function(k){ return [k, state.sandwiches[k]]; }).sort(function(a,b){ return a[1].order - b[1].order; });
+  var persons    = Object.keys(state.persons).map(k => [k, state.persons[k]]).sort((a,b) => a[1].order - b[1].order);
+  var sandwiches = Object.keys(state.sandwiches).map(k => [k, state.sandwiches[k]]).sort((a,b) => a[1].order - b[1].order);
   var container  = document.getElementById("tableContainer");
-
-  // vider
   while (container.firstChild) container.removeChild(container.firstChild);
 
-  if (persons.length === 0 && sandwiches.length === 0) {
+  if (!persons.length && !sandwiches.length) {
     var empty = document.createElement("div");
     empty.className = "empty";
     empty.textContent = "Ajoutez des personnes et des sandwichs pour commencer";
@@ -194,86 +233,115 @@ function render() {
   var thead = document.createElement("thead");
   var tbody = document.createElement("tbody");
 
-  // En-tête
+  // ── En-tête ──
   var headTr = document.createElement("tr");
 
-  var thPersonne = document.createElement("th");
-  thPersonne.className = "col-name";
-  thPersonne.textContent = "Personne";
-  headTr.appendChild(thPersonne);
+  var thN = document.createElement("th"); thN.className = "col-name"; thN.textContent = "Personne";
+  headTr.appendChild(thN);
 
   sandwiches.forEach(function(entry) {
     var sid = entry[0]; var sw = entry[1];
     var th = document.createElement("th");
-    var div = document.createElement("div");
-    div.className = "th-sw";
-    var span = document.createElement("span");
-    span.textContent = sw.name;
-    var btn = document.createElement("button");
-    btn.className = "del-btn";
-    btn.textContent = "✕";
-    btn.title = "Supprimer ce sandwich";
-    btn.onclick = (function(s){ return function(){ deleteSandwich(s); }; })(sid);
-    div.appendChild(span);
-    div.appendChild(btn);
-    th.appendChild(div);
+    var div = document.createElement("div"); div.className = "th-sw";
+    var span = document.createElement("span"); span.textContent = sw.name;
+    var btn = document.createElement("button"); btn.className = "del-btn"; btn.textContent = "✕"; btn.title = "Supprimer";
+    btn.onclick = (function(s){ return function(e){ e.stopPropagation(); deleteSandwich(s); }; })(sid);
+    div.appendChild(span); div.appendChild(btn); th.appendChild(div);
     headTr.appendChild(th);
   });
 
+  // Colonne Pain
+  var thPain = document.createElement("th"); thPain.textContent = "Pain";
+  headTr.appendChild(thPain);
+
+  // Colonne Commentaire
+  var thComment = document.createElement("th"); thComment.textContent = "Commentaire";
+  headTr.appendChild(thComment);
+
+  // Colonne supprimer
   var thDel = document.createElement("th");
   headTr.appendChild(thDel);
+
   thead.appendChild(headTr);
   table.appendChild(thead);
 
-  // Lignes personnes
+  // ── Lignes personnes ──
   persons.forEach(function(entry) {
     var pid = entry[0]; var person = entry[1];
     var tr = document.createElement("tr");
 
-    var tdName = document.createElement("td");
-    tdName.className = "col-name";
-    tdName.textContent = person.name;
+    // Nom
+    var tdName = document.createElement("td"); tdName.className = "col-name"; tdName.textContent = person.name;
     tr.appendChild(tdName);
 
+    // Radios sandwichs
     sandwiches.forEach(function(swEntry) {
       var sid = swEntry[0];
       var td = document.createElement("td");
-      var wrap = document.createElement("div");
-      wrap.className = "radio-wrap";
+      var wrap = document.createElement("div"); wrap.className = "radio-wrap";
       var radio = document.createElement("input");
-      radio.type = "radio";
-      radio.name = "o_" + pid;
-      radio.value = sid;
+      radio.type = "radio"; radio.name = "o_" + pid; radio.value = sid;
       radio.checked = (state.orders[pid] === sid);
-
       radio.onclick = (function(p, s, r){
         return function() {
           if (state.orders[p] === s) {
-            r.checked = false;
-            state.orders[p] = null;
-            fbDelete("/sandwich_app/orders/" + p).then(function(){ setStatus("Synchronisé"); });
+            r.checked = false; state.orders[p] = null;
+            fbDelete("/sandwich_app/orders/" + p).then(() => setStatus("Synchronisé"));
           } else {
             state.orders[p] = s;
-            fbPatch("/sandwich_app/orders", (function(o){ o[p]=s; return o; })({}))
-              .then(function(){ setStatus("Synchronisé"); })
-              .catch(function(){ setStatus("Erreur", false); });
+            var o = {}; o[p] = s;
+            fbPatch("/sandwich_app/orders", o).then(() => setStatus("Synchronisé")).catch(() => setStatus("Erreur", false));
           }
         };
       })(pid, sid, radio);
-
-      wrap.appendChild(radio);
-      td.appendChild(wrap);
-      tr.appendChild(td);
+      wrap.appendChild(radio); td.appendChild(wrap); tr.appendChild(td);
     });
 
-    var tdAction = document.createElement("td");
-    var delBtn = document.createElement("button");
-    delBtn.className = "del-btn";
-    delBtn.textContent = "✕";
-    delBtn.title = "Supprimer cette personne";
+    // Toggle Baguette / Tradition
+    var tdPain = document.createElement("td");
+    var toggleWrap = document.createElement("div"); toggleWrap.className = "toggle-wrap";
+    var label = document.createElement("label"); label.className = "toggle";
+    var checkbox = document.createElement("input"); checkbox.type = "checkbox";
+    checkbox.checked = !!state.traditions[pid];
+    checkbox.onchange = (function(p, cb){
+      return function() {
+        state.traditions[p] = cb.checked;
+        var o = {}; o[p] = cb.checked;
+        fbPatch("/sandwich_app/traditions", o).then(() => setStatus("Synchronisé")).catch(() => setStatus("Erreur", false));
+      };
+    })(pid, checkbox);
+    var track = document.createElement("div"); track.className = "toggle-track";
+    var thumb = document.createElement("div"); thumb.className = "toggle-thumb";
+    var labelL = document.createElement("span"); labelL.className = "toggle-label-l"; labelL.textContent = "BAG";
+    var labelR = document.createElement("span"); labelR.className = "toggle-label-r"; labelR.textContent = "TRAD";
+    track.appendChild(thumb); track.appendChild(labelL); track.appendChild(labelR);
+    label.appendChild(checkbox); label.appendChild(track);
+    toggleWrap.appendChild(label); tdPain.appendChild(toggleWrap); tr.appendChild(tdPain);
+
+    // Commentaire
+    var tdComment = document.createElement("td"); tdComment.className = "col-comment";
+    var input = document.createElement("input");
+    input.type = "text"; input.className = "comment-input";
+    input.placeholder = "ex: sans beurre";
+    input.value = state.comments[pid] || "";
+    input.setAttribute("data-pid", pid);
+    var saveComment = (function(p){
+      return function() {
+        var val = this.value.trim();
+        state.comments[p] = val;
+        var o = {}; o[p] = val || null;
+        fbPatch("/sandwich_app/comments", o).then(() => setStatus("Synchronisé")).catch(() => setStatus("Erreur", false));
+      };
+    })(pid);
+    input.addEventListener("change", saveComment);
+    input.addEventListener("blur",   saveComment);
+    tdComment.appendChild(input); tr.appendChild(tdComment);
+
+    // Supprimer personne
+    var tdDel = document.createElement("td");
+    var delBtn = document.createElement("button"); delBtn.className = "del-btn"; delBtn.textContent = "✕"; delBtn.title = "Supprimer";
     delBtn.onclick = (function(p){ return function(){ deletePerson(p); }; })(pid);
-    tdAction.appendChild(delBtn);
-    tr.appendChild(tdAction);
+    tdDel.appendChild(delBtn); tr.appendChild(tdDel);
 
     tbody.appendChild(tr);
   });
@@ -286,21 +354,15 @@ function render() {
 function openModal(type) {
   modalType = type;
   document.getElementById("modalTitle").textContent = type === "person" ? "Ajouter une personne" : "Ajouter un sandwich";
-  document.getElementById("modalInput").placeholder = type === "person" ? "ex : DUPONT Marie" : "ex : Jambon fromage";
+  document.getElementById("modalInput").placeholder  = type === "person" ? "ex : DUPONT Marie" : "ex : Jambon fromage";
   document.getElementById("modalInput").value = "";
   document.getElementById("modalBg").classList.add("open");
   setTimeout(function(){ document.getElementById("modalInput").focus(); }, 80);
 }
-function closeModal() {
-  document.getElementById("modalBg").classList.remove("open");
-}
-document.getElementById("modalBg").addEventListener("click", function(e){
-  if (e.target === this) closeModal();
-});
-document.getElementById("modalInput").addEventListener("keydown", function(e){
-  if (e.key === "Enter") confirmModal();
-  if (e.key === "Escape") closeModal();
-});
+function closeModal() { document.getElementById("modalBg").classList.remove("open"); }
+document.getElementById("modalBg").addEventListener("click", function(e){ if (e.target === this) closeModal(); });
+document.getElementById("modalInput").addEventListener("keydown", function(e){ if (e.key === "Enter") confirmModal(); if (e.key === "Escape") closeModal(); });
+
 function confirmModal() {
   var val = document.getElementById("modalInput").value.trim();
   if (!val) return;
@@ -310,14 +372,14 @@ function confirmModal() {
     var order = Object.keys(state.persons).length;
     state.persons[key] = { name: val, order: order };
     render();
-    var payload = {}; payload[key] = { name: val, order: order };
-    fbPatch("/sandwich_app/persons", payload).then(function(){ setStatus("Synchronisé"); }).catch(function(){ setStatus("Erreur", false); });
+    var p = {}; p[key] = { name: val, order: order };
+    fbPatch("/sandwich_app/persons", p).then(() => setStatus("Synchronisé")).catch(() => setStatus("Erreur", false));
   } else {
     var order2 = Object.keys(state.sandwiches).length;
     state.sandwiches[key] = { name: val, order: order2 };
     render();
-    var payload2 = {}; payload2[key] = { name: val, order: order2 };
-    fbPatch("/sandwich_app/sandwiches", payload2).then(function(){ setStatus("Synchronisé"); }).catch(function(){ setStatus("Erreur", false); });
+    var p2 = {}; p2[key] = { name: val, order: order2 };
+    fbPatch("/sandwich_app/sandwiches", p2).then(() => setStatus("Synchronisé")).catch(() => setStatus("Erreur", false));
   }
 }
 
@@ -325,11 +387,13 @@ function confirmModal() {
 function deletePerson(pid) {
   var name = state.persons[pid] ? state.persons[pid].name : "cette personne";
   if (!confirm("Supprimer " + name + " ?")) return;
-  delete state.persons[pid];
-  delete state.orders[pid];
+  delete state.persons[pid]; delete state.orders[pid]; delete state.traditions[pid]; delete state.comments[pid];
   render();
-  fbDelete("/sandwich_app/persons/" + pid).then(function(){ setStatus("Synchronisé"); });
-  fbDelete("/sandwich_app/orders/" + pid);
+  fbDelete("/sandwich_app/persons/"   + pid);
+  fbDelete("/sandwich_app/orders/"    + pid);
+  fbDelete("/sandwich_app/traditions/"+ pid);
+  fbDelete("/sandwich_app/comments/"  + pid);
+  setStatus("Synchronisé");
 }
 function deleteSandwich(sid) {
   var name = state.sandwiches[sid] ? state.sandwiches[sid].name : "ce sandwich";
@@ -337,19 +401,23 @@ function deleteSandwich(sid) {
   delete state.sandwiches[sid];
   Object.keys(state.orders).forEach(function(pid){ if (state.orders[pid] === sid) delete state.orders[pid]; });
   render();
-  fbDelete("/sandwich_app/sandwiches/" + sid).then(function(){ setStatus("Synchronisé"); });
+  fbDelete("/sandwich_app/sandwiches/" + sid);
   fbGet("/sandwich_app/orders").then(function(orders){
     if (!orders) return;
     Object.keys(orders).forEach(function(pid){ if (orders[pid] === sid) fbDelete("/sandwich_app/orders/" + pid); });
   });
+  setStatus("Synchronisé");
 }
 
 // ── Reset ─────────────────────────────────────────────────────────────────────
 function resetOrders() {
-  if (!confirm("Effacer toutes les sélections de la semaine ?")) return;
-  state.orders = {};
+  if (!confirm("Effacer toutes les sélections, pains et commentaires ?")) return;
+  state.orders = {}; state.traditions = {}; state.comments = {};
   render();
-  fbPut("/sandwich_app/orders", null).then(function(){ setStatus("Synchronisé"); }).catch(function(){ setStatus("Erreur", false); });
+  fbPut("/sandwich_app/orders",     null);
+  fbPut("/sandwich_app/traditions", null);
+  fbPut("/sandwich_app/comments",   null);
+  setStatus("Synchronisé");
 }
 
 // ── Summary ───────────────────────────────────────────────────────────────────
@@ -358,53 +426,69 @@ function toggleSummary() {
   var isVisible = panel.classList.toggle("visible");
   if (!isVisible) return;
 
-  var counts = {};
-  var unordered = [];
-  Object.keys(state.persons).forEach(function(pid) {
+  var persons    = Object.keys(state.persons).map(k => [k, state.persons[k]]).sort((a,b) => a[1].order - b[1].order);
+  var counts = {}, unordered = [], details = [];
+
+  persons.forEach(function(entry) {
+    var pid = entry[0]; var person = entry[1];
     var sid = state.orders[pid];
+    var pain = state.traditions[pid] ? "Tradition" : "Baguette";
+    var comment = state.comments[pid] || "";
     if (sid && state.sandwiches[sid]) {
-      var n = state.sandwiches[sid].name;
-      counts[n] = (counts[n] || 0) + 1;
+      var swName = state.sandwiches[sid].name;
+      var key = swName + " (" + pain + ")";
+      counts[key] = (counts[key] || 0) + 1;
+      details.push({ name: person.name, sandwich: swName, pain: pain, comment: comment });
     } else {
-      unordered.push(state.persons[pid].name);
+      unordered.push(person.name);
     }
   });
 
   var content = document.getElementById("summaryContent");
   while (content.firstChild) content.removeChild(content.firstChild);
 
-  var sorted = Object.keys(counts).map(function(k){ return [k, counts[k]]; }).sort(function(a,b){ return b[1]-a[1]; });
+  var sorted = Object.keys(counts).map(k => [k, counts[k]]).sort((a,b) => b[1]-a[1]);
 
   if (!sorted.length && !unordered.length) {
-    var p = document.createElement("p");
-    p.style.color = "#888780"; p.style.fontSize = "14px";
-    p.textContent = "Aucune commande enregistrée.";
-    content.appendChild(p);
-    return;
+    var p = document.createElement("p"); p.style.color = "#888780"; p.style.fontSize = "14px";
+    p.textContent = "Aucune commande enregistrée."; content.appendChild(p); return;
   }
 
+  // Totaux
   var total = 0;
   sorted.forEach(function(entry) {
-    var name = entry[0]; var count = entry[1];
-    total += count;
-    var row = document.createElement("div");
-    row.className = "summary-row";
+    var name = entry[0]; var count = entry[1]; total += count;
+    var row = document.createElement("div"); row.className = "summary-row";
     var sw = document.createElement("span"); sw.className = "summary-sw"; sw.textContent = name;
     var ct = document.createElement("span"); ct.className = "summary-count"; ct.textContent = "×" + count;
-    row.appendChild(sw); row.appendChild(ct);
-    content.appendChild(row);
+    row.appendChild(sw); row.appendChild(ct); content.appendChild(row);
   });
-
-  var tot = document.createElement("div");
-  tot.className = "summary-total";
+  var tot = document.createElement("div"); tot.className = "summary-total";
   tot.textContent = "Total : " + total + " sandwich" + (total > 1 ? "s" : "");
   content.appendChild(tot);
 
   if (unordered.length) {
-    var un = document.createElement("div");
-    un.className = "summary-unordered";
-    un.textContent = "Sans commande : " + unordered.join(", ");
-    content.appendChild(un);
+    var un = document.createElement("div"); un.className = "summary-unordered";
+    un.textContent = "Sans commande : " + unordered.join(", "); content.appendChild(un);
+  }
+
+  // Détail par personne
+  if (details.length) {
+    var sep = document.createElement("hr"); sep.style.cssText = "border:none;border-top:1px solid #C0DD97;margin:14px 0;";
+    content.appendChild(sep);
+    var dtitle = document.createElement("div"); dtitle.className = "summary-detail-title"; dtitle.textContent = "Détail par personne";
+    content.appendChild(dtitle);
+    details.forEach(function(d) {
+      var row = document.createElement("div"); row.className = "summary-detail-row";
+      var left = document.createElement("span");
+      left.textContent = d.name + " — " + d.sandwich + " (" + d.pain + ")";
+      row.appendChild(left);
+      if (d.comment) {
+        var com = document.createElement("span"); com.className = "summary-detail-comment";
+        com.textContent = d.comment; row.appendChild(com);
+      }
+      content.appendChild(row);
+    });
   }
 }
 
