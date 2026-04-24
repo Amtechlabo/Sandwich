@@ -441,11 +441,12 @@ function toggleSummary() {
   persons.forEach(function(entry) {
     var pid = entry[0]; var person = entry[1];
     var sid = state.orders[pid];
-    var pain = state.traditions[pid] ? "Baguette" : "Tradition"; // traditions[pid]=true→Baguette, false/undef→Tradition
+    var pain = state.traditions[pid] ? "Baguette" : "Tradition";
     var comment = state.comments[pid] || "";
     if (sid && state.sandwiches[sid]) {
       var swName = state.sandwiches[sid].name;
-      var key = swName + " (" + pain + ")";
+      // La clé inclut le commentaire → ligne séparée si commentaire différent
+      var key = swName + " (" + pain + ")" + (comment ? " — " + comment : "");
       counts[key] = (counts[key] || 0) + 1;
       details.push({ name: person.name, sandwich: swName, pain: pain, comment: comment });
     } else {
@@ -468,7 +469,17 @@ function toggleSummary() {
   sorted.forEach(function(entry) {
     var name = entry[0]; var count = entry[1]; total += count;
     var row = document.createElement("div"); row.className = "summary-row";
-    var sw = document.createElement("span"); sw.className = "summary-sw"; sw.textContent = name;
+    var sw = document.createElement("span"); sw.className = "summary-sw";
+    // Si le nom contient " — " (commentaire), on le met en italique gris
+    var dashIdx = name.indexOf(" — ");
+    if (dashIdx !== -1) {
+      var base = document.createElement("span"); base.textContent = name.slice(0, dashIdx);
+      var sep2 = document.createElement("span"); sep2.textContent = " — "; sep2.style.color = "#B4B2A9";
+      var com2 = document.createElement("span"); com2.textContent = name.slice(dashIdx + 3); com2.style.fontStyle = "italic"; com2.style.color = "#5F5E5A";
+      sw.appendChild(base); sw.appendChild(sep2); sw.appendChild(com2);
+    } else {
+      sw.textContent = name;
+    }
     var ct = document.createElement("span"); ct.className = "summary-count"; ct.textContent = "×" + count;
     row.appendChild(sw); row.appendChild(ct); content.appendChild(row);
   });
